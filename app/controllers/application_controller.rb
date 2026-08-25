@@ -74,7 +74,7 @@ class ApplicationController < ActionController::Base
           flash.now[:alert] = message
         end
 
-        format.html { redirect_back fallback_location: path, alert: message, status: :unprocessable_entity }
+        format.html { redirect_back fallback_location: path, alert: message, status: :see_other }
       end
     end
 end

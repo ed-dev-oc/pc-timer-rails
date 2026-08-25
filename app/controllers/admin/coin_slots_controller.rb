@@ -55,7 +55,7 @@ class Admin::CoinSlotsController < Admin::BaseController
 
     flash[:notice] = "Restarting coin slot!"
 
-    redirect_back fallback_location: admin_coin_slot_path(@coin_slot.device_id), status: :moved_permanently
+    redirect_back fallback_location: admin_coin_slot_path(@coin_slot.device_id), status: :see_other
   rescue ActiveRecord::RecordInvalid => e
     respond_with_alert(admin_coin_slot_path(@coin_slot.device_id), e.record.errors.full_messages)
   end
@@ -67,7 +67,7 @@ class Admin::CoinSlotsController < Admin::BaseController
 
     flash[:notice] = "Coin slot status changed to #{ @coin_slot.status.to_s.titleize }"
 
-    redirect_back fallback_location: admin_coin_slot_path(@coin_slot.device_id), status: :moved_permanently
+    redirect_back fallback_location: admin_coin_slot_path(@coin_slot.device_id), status: :see_other
   rescue ActiveRecord::RecordInvalid => e
     respond_with_alert(admin_coin_slot_path(@coin_slot.device_id), e.record.errors.full_messages)
   end

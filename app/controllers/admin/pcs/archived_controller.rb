@@ -8,7 +8,7 @@ class Admin::Pcs::ArchivedController < Admin::BaseController
 
     flash[:notice] = "Status set to #{ @pc.status.titleize }."
 
-    redirect_back fallback_location: admin_pc_path(@pc.device_id), status: :moved_permanently
+    redirect_back fallback_location: admin_pc_path(@pc.device_id), status: :see_other
   end
 
   def destroy
@@ -18,7 +18,7 @@ class Admin::Pcs::ArchivedController < Admin::BaseController
 
     flash[:notice] = "Status set to #{ @pc.status.titleize }."
 
-    redirect_back fallback_location: admin_pc_path(@pc.device_id), status: :moved_permanently
+    redirect_back fallback_location: admin_pc_path(@pc.device_id), status: :see_other
   end
 
   private

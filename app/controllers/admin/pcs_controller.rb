@@ -79,11 +79,11 @@ class Admin::PcsController < Admin::BaseController
 
       flash[:notice] = "Status set to #{ @pc.status.titleize }."
 
-      redirect_back fallback_location: admin_pc_path(@pc.device_id), status: :moved_permanently
+      redirect_back fallback_location: admin_pc_path(@pc.device_id), status: :see_other
     else
       flash[:alert] = @pc.errors.full_messages
 
-      redirect_back fallback_location: admin_pc_path(@pc.device_id), status: :unprocessable_entity
+      redirect_back fallback_location: admin_pc_path(@pc.device_id), status: :see_other
     end
   end
 
@@ -92,7 +92,7 @@ class Admin::PcsController < Admin::BaseController
 
     flash[:notice] = "Restart PC processing."
 
-    redirect_back fallback_location: admin_pc_path(@pc.device_id), status: :moved_permanently
+    redirect_back fallback_location: admin_pc_path(@pc.device_id), status: :see_other
   rescue ActiveRecord::RecordInvalid => e
     respond_with_alert(admin_pc_path(@pc.device_id), e.record.errors.full_messages)
   end
@@ -102,7 +102,7 @@ class Admin::PcsController < Admin::BaseController
 
     flash[:notice] = "Shutdown PC processing."
 
-    redirect_back fallback_location: admin_pc_path(@pc.device_id), status: :moved_permanently
+    redirect_back fallback_location: admin_pc_path(@pc.device_id), status: :see_other
   rescue ActiveRecord::RecordInvalid => e
     respond_with_alert(admin_pc_path(@pc.device_id), e.record.errors.full_messages)
   end

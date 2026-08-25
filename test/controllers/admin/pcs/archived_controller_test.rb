@@ -14,7 +14,7 @@ class Admin::Pcs::ArchivedControllerTest < ActionDispatch::IntegrationTest
       post admin_pc_archived_path(@pc)
     end
 
-    assert_response :moved_permanently
+    assert_response :see_other
     assert_redirected_to admin_pc_path(@pc.device_id)
     assert @pc.reload.archived?
     assert_equal "Status set to Archived.", flash[:notice]
@@ -27,7 +27,7 @@ class Admin::Pcs::ArchivedControllerTest < ActionDispatch::IntegrationTest
       delete admin_pc_archived_path(@pc)
     end
 
-    assert_response :moved_permanently
+    assert_response :see_other
     assert_redirected_to admin_pc_path(@pc.device_id)
     assert @pc.reload.unarchived?
     assert_equal "Status set to Unarchived.", flash[:notice]
