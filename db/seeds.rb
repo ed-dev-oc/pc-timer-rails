@@ -15,3 +15,15 @@
 # end
 
 Setting.ensure_defaults!
+
+if Rails.env == "development"
+  owner_user = User.find_or_create_by(email: ENV.fetch("OWNER_EMAIL")) do |u|
+    return unless u.new_record?
+
+    u.password = ENV.fetch("OWNER_PASSWORD")
+    u.password_confirmation = ENV.fetch("OWNER_PASSWORD")
+    u.role = :owner
+  end
+
+  owner_user.save!
+end
