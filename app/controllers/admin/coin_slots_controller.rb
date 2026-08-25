@@ -57,9 +57,7 @@ class Admin::CoinSlotsController < Admin::BaseController
 
     redirect_back fallback_location: admin_coin_slot_path(@coin_slot.device_id), status: :moved_permanently
   rescue ActiveRecord::RecordInvalid => e
-    flash[:alert] = e.record.errors.full_messages
-
-    redirect_back fallback_location: admin_coin_slot_path(@coin_slot.device_id), status: :unprocessable_entity
+    respond_with_alert(admin_coin_slot_path(@coin_slot.device_id), e.record.errors.full_messages)
   end
 
   def toggle_lock
@@ -71,9 +69,7 @@ class Admin::CoinSlotsController < Admin::BaseController
 
     redirect_back fallback_location: admin_coin_slot_path(@coin_slot.device_id), status: :moved_permanently
   rescue ActiveRecord::RecordInvalid => e
-    flash[:alert] = e.record.errors.full_messages
-
-    redirect_back fallback_location: admin_coin_slot_path(@coin_slot.device_id), status: :unprocessable_entity
+    respond_with_alert(admin_coin_slot_path(@coin_slot.device_id), e.record.errors.full_messages)
   end
 
   private

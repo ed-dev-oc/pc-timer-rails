@@ -10,6 +10,8 @@ class Admin::PcSessionsController < Admin::BaseController
     PcSessions::BroadcastService.call(@pc)
 
     respond_with_notice(admin_pc_path(@pc.device_id), "Session created to #{@pc.name}!")
+  rescue ActiveRecord::RecordInvalid => e
+    respond_with_alert(admin_pc_path(@pc.device_id), e.record.errors.full_messages)
   end
 
   def stop_session
@@ -18,6 +20,8 @@ class Admin::PcSessionsController < Admin::BaseController
     PcSessions::BroadcastService.call(@pc)
 
     respond_with_notice(admin_pc_path(@pc.device_id), "Session stop to #{@pc.name}!")
+  rescue ActiveRecord::RecordInvalid => e
+    respond_with_alert(admin_pc_path(@pc.device_id), e.record.errors.full_messages)
   end
 
   private
@@ -36,9 +40,5 @@ class Admin::PcSessionsController < Admin::BaseController
 
     def pc_session_params
       params.expect(pc_session: [ :total_minutes_purchased ]).merge(pc_id: @pc.id)
-    end
-
-    def handle_record_invalid(error)
-      respond_with_alert(admin_pc_path(@pc.device_id), error.record.errors.full_messages)
     end
 end

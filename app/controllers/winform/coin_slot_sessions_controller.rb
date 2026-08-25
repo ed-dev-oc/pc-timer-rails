@@ -1,6 +1,4 @@
 class Winform::CoinSlotSessionsController < Winform::BaseController
-  rescue_from ActiveRecord::RecordInvalid, with: :handle_record_invalid
-
   before_action :authenticate_device!, :set_pc!
   before_action :set_coin_slot!, only: [ :create ]
   before_action :set_active_coin_slot, only: [ :cancel ]
@@ -11,6 +9,8 @@ class Winform::CoinSlotSessionsController < Winform::BaseController
     CoinSlotSessions::ChangedAction.call(@coin_slot_session)
 
     respond_with_notice(winform_pc_path(@pc.device_id), "Insert coin to #{ @coin_slot.name }!")
+  rescue ActiveRecord::RecordInvalid => e
+    respond_with_alert(winform_pc_path(@pc.device_id), e.record.errors.full_messages)
   end
 
   def cancel
@@ -19,6 +19,8 @@ class Winform::CoinSlotSessionsController < Winform::BaseController
     CoinSlotSessions::ChangedAction.call(@coin_slot_session)
 
     respond_with_notice(winform_pc_path(@pc.device_id), "Cancel success!")
+  rescue ActiveRecord::RecordInvalid => e
+    respond_with_alert(winform_pc_path(@pc.device_id), e.record.errors.full_messages)
   end
 
   private
@@ -39,9 +41,5 @@ class Winform::CoinSlotSessionsController < Winform::BaseController
       @coin_slot = @pc.active_coin_slot
 
       redirect_to winform_pc_path(@pc.device_id), alert: "No coin slot session active found!" if @coin_slot.nil?
-    end
-
-    def handle_record_invalid(error)
-      respond_with_alert(winform_pc_path(@pc.device_id), error.record.errors.full_messages)
     end
 end
