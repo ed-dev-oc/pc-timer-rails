@@ -95,8 +95,7 @@ jobs:
         run: bin/rails assets:precompile
 
       - name: Run tests
-        run: bin/rails db:test:prepare test
-          rails test:all
+        run: bin/rails db:test:prepare test:all
 
   system-test:
     runs-on: ubuntu-latest
